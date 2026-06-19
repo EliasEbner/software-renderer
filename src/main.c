@@ -7,7 +7,6 @@
 #include "renderer/renderer.h"
 #include "types/types.h"
 #include "fps/fps.h"
-#include "text/text.h"
 
 const u32 SCREEN_SIZE[] = { 640, 480 };
 
@@ -41,16 +40,36 @@ i32 main() {
             }
         }
 
-        drawText(renderer, "abcde", 100, 100, (Color){ .r = 0, .g = 0, .b = 0, .a = 255 }, 1);
+        Renderer_drawText(
+            renderer,
+            "abcdef",
+            100,
+            100,
+            (Color){ .r = 0, .g = 0, .b = 0, .a = 255 },
+            3
+        );
+        Renderer_drawText(
+            renderer,
+            "ghijklmno",
+            100,
+            200,
+            (Color){ .r = 0, .g = 0, .b = 0, .a = 255 },
+            3
+        );
+        Renderer_drawText(
+            renderer,
+            "!@#$%^&*()",
+            100,
+            300,
+            (Color){ .r = 0, .g = 0, .b = 0, .a = 255 },
+            3
+        );
 
         Renderer_present(renderer);
 
-        // ---- FPS calculation ----
         f64 fps = FpsCounter_update(fps_counter);
         sprintf(fps_text_buffer, "%.2f", fps);
-        
     }
-
 
     return 0;
 }
